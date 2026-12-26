@@ -578,7 +578,9 @@ export class OrchardAudio {
     const breathU = Math.min(1, Math.max(0, (t - BREATH_START) / span));
     const inhaling = breathU < 0.5;
     if (this.gains.breath && this.breathFilter) {
-      const level = breath * (inhaling ? 0.68 : 0.38);
+      // rev16: closing breath is about 11 dB gentler than rev15 (x 0.2818),
+      // so it sits near the orchard bed instead of jumping out at the end.
+      const level = breath * (inhaling ? 0.68 : 0.38) * 0.2818;
       this.gains.breath.gain.setTargetAtTime(Math.max(level, 0.0001), now, 0.04);
       this.breathFilter.frequency.setTargetAtTime(inhaling ? 1460 : 1080, now, 0.08);
     }
