@@ -1,0 +1,11 @@
+{
+  "name": "english-pear-freesia-visualiser",
+  "version": "1.0.0",
+  "description": "A first-person 3D orchard walkthrough for English Pear & Freesia.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "preview": "python3 -m http.server 4173"
+  }
+}

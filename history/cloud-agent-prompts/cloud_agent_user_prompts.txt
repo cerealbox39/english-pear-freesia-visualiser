@@ -1,0 +1,293 @@
+
+===== USER msg line 0 =====
+Build a browser-based 3D perfume visualiser for Jo Malone London English Pear & Freesia.
+
+Experience
+- One continuous 10-second walkthrough from a first-person point of view.
+- It should feel like walking through an English orchard at the moment summer turns into autumn: golden, mellow, fresh, soft and comforting, never heavy or loud.
+- Capture both the visuals and the sound, so the look and feel of the scent comes through.
+
+Scent story, mapped onto the 10 seconds
+- 0–3s, top note, Williams pear: open among pear trees with just-ripe, blushing golden pears. Bright, juicy, fresh morning-gold light. Sound: light breeze, leaves, a crisp sense of freshness.
+- 3–7s, heart note, white freesia: move along a path where cool white freesias bloom on arching green stems. Delicate, airy, elegant. Sound: soft airy tones, distant birds.
+- 7–10s, base note, patchouli with amber and woods: the light turns lower and warmer, late-afternoon sun across the grass, earthy ground, long grass. Warm, woody, grounding, still light. Sound: low warm hum, bees buzzing drowsily, settling into quiet.
+
+Look and feel
+- Palette: golden sunlight, blush pear gold, soft greens, white freesia, warm amber and earthy brown at the end.
+- Gentle camera motion, like a slow walk. No sudden cuts.
+- Subtle labels can fade in for each note (pear, freesia, patchouli), but the scene should carry the feeling without them.
+
+Technical
+- Single self-contained web page using Three.js, runnable locally and deployable as a static site.
+- Start button to begin, since browsers block audio until the user interacts. Include a mute toggle and a replay button.
+- Generate the sound in the browser (Web Audio) rather than relying on copyrighted audio files.
+- Works on desktop and mobile.
+- No Jo Malone logos or product images.
+
+Done when
+- The walkthrough plays start to finish in about 10 seconds from a first-person view.
+- The three note stages are visibly and audibly distinct, moving from fresh and juicy to delicate and floral to warm and woody.
+- Provide a short screen recording of one full playthrough.
+
+This request starts a new project: create its repository with `cursor-cloud-create-repo` before you write code.
+
+===== USER msg line 519 =====
+The user rejected the first version: it was not lifelike, the pears were disproportionately huge compared to the trees, and the walk jumped from the pear orchard back to a separate long-grass area. She approved the following revision. Two reference images are attached. Image 1 is her Jo Malone English Pear & Freesia label, the main style reference for the painted drawing look. Image 2 is the 2019 Wild Flowers & Weeds illustrated bottles, the reference for how the freesia is drawn.
+
+Revise the English Pear & Freesia walkthrough. Keep the first-person walk, the start button, mute, replay, and browser-generated sound. Replace the look and the scene entirely.
+
+MAIN DESIGN: the painted drawing look
+- The whole walkthrough must look like a hand-painted drawing in the style of the Jo Malone English Pear & Freesia label (image 1). This is the top priority. If anything below conflicts with it, the painted look wins.
+- It should read as a painting that the viewer moves through, not as a 3D game scene with a filter on top.
+- Surface: warm cream paper with visible fibre texture. Never plain white, glossy, or plastic.
+- Medium: soft, translucent watercolour washes with gentle colour bleeding and soft edges. Delicate drawn detail on the pears and leaves. No heavy outlines, no flat vector shapes, no cel shading, no low-poly 3D.
+- Subjects: only this scent's ingredients, drawn true to life. Williams pears, pear leaves, white freesias on slender green stems.
+- Proportions must be real. Pears are pear-sized against the trees and leaves, never oversized. Freesia buds are small on long, thin stems.
+- Cropping: let branches, leaves and stems run off the edges of the frame, as if the painting continues past it. No centred, sticker-like objects.
+- Palette: muted and natural. Cream, golden yellow, russet and blush, olive and leaf green, soft white freesia. No saturated or neon colour.
+- Light: soft, warm late-summer daylight with gentle shading, no hard highlights or reflections.
+- Black only for small text labels, never as outlines in the scene.
+- Composition: calm cream space, loose and airy detail, not busy.
+- Do not copy the label layout, the black product label, or the Jo Malone logo. Use the painting style only.
+
+How the freesia is drawn: inspired by the Wild Flowers & Weeds illustrations (image 2)
+- Draw the freesias in the delicate botanical style of the 2019 Wild Flowers & Weeds bottles, such as the fine white flower clusters on Nettle & Wild Achillea and the slender stems and leaves on Hemlock & Bergamot.
+- Thin, graceful, slightly curving green stems, with small freesia buds and open blooms spaced along the upper part of each stem.
+- Fine, precise detail on each bud and petal, softer and more drawn than the loose washes of the pears, but still painted on the same cream paper.
+- Soft white to pale cream petals, sometimes with a faint warm tint, and fresh green stems and narrow leaves.
+- Keep the freesias airy and light, with cream space between stems, never dense or cartoon-like.
+- The freesias must still belong to the same painted scene as the pears, so the two styles blend into one painting.
+
+Storyline: one orchard, one continuous shot
+One English pear orchard, late summer turning to autumn. The camera stays at eye height in one unbroken shot with no cuts, and the pear and the freesia always belong to the same place.
+- 0–3s, the pear: under the branches, looking up slightly. Life-sized Williams pears hang at head height among the leaves, golden with a blush and a little green. Sound: leaves rustling, a bee nearby.
+- 3–6s, the turn: the eyes drop from the fruit and follow the trunk down. At the foot of the same trees, white freesias grow on slender green stems. The pears stay visible overhead, so fruit and flowers share the frame.
+- 6–8s, the freesia: move slowly along the row at flower height. The white freesia buds open, and the orchard floor is soft grass with dappled, low golden light. Do not move into a separate field of long grass.
+- 8–10s, the base: the light warms to amber and the ground turns earthy and woody, for the patchouli. A few fallen pears rest among the freesia stems, so both notes stay in view as the shot ends.
+The thread is the season changing in one place: ripe pears are summer, freesias at their feet are the turn, warm woody light is autumn.
+
+Sound
+Move with the scene: leaves and a bee at the start, airy tones and birds as the freesias appear, a low hum and drowsy bees as the light turns amber. Make sure the sound is audible in the recording.
+
+Done when
+- Frames from the playthrough look like a hand-painted watercolour drawing on cream paper, close to the label reference.
+- The freesias look like fine botanical drawings in the Wild Flowers & Weeds style.
+- The whole playthrough is about 10 seconds, not longer.
+- A screen recording of one full playthrough, WITH sound captured in the video's audio track, shows realistically sized pears and one continuous orchard, where the camera moves from the pears down to the freesias at their feet without a cut. The previous recording had no audio track; please capture the audio this time, and say so if that is not possible.
+
+Save the recording as an artifact and report its path, the duration, and whether it has audio.
+
+===== USER msg line 993 =====
+The user reviewed the revised walkthrough (english_pear_freesia_orchard_walk.mp4). It still does not look like the painted drawing on her label. She wants it refined until frames look at least 95% similar to the original pear art style on the label (image 1 attached again: soft watercolour on cream textured paper, a large golden pear with blush, russet and olive shading, visible watercolour washes and paper grain, an olive-green leaf, pale freesia buds on slender green stems). Image 2 is the Wild Flowers & Weeds bottles, the reference for drawing the freesia.
+
+Her latest feedback:
+- There are no leaves on the trees; the pears are just hanging. Give every tree a visible canopy of painted leaves on branches, and hang each pear from a branch or short stem among those leaves. Leaves should be soft watercolour in olive and leaf green, like the leaf on the label, and fill the upper part of the frame at the start.
+- Too few freesias on the floor. Add many more freesias across the orchard floor, in loose clusters and drifts along both sides of the row and between the trunks, so the ground feels planted rather than sparse. Keep them drawn as fine botanical illustrations in the Wild Flowers & Weeds style, small white blooms on slender green stems, with cream space between clusters so it stays airy.
+- She does not need the warmer amber light in the final scene. Remove it. Keep the same soft daylight and cream paper palette through to the end. Keep the fallen pears among the freesia stems at the end, in the same light as the rest of the walk.
+
+Also fix what the last version missed from the approved direction:
+- Pears must look like the painted Williams pear on the label: golden yellow with blush, russet and olive shading, translucent layered washes, soft bleeding edges, visible paper grain. Not small pale flat teardrops. Keep them realistically sized against the trees and leaves.
+- Freesias must look like fine botanical drawings, not tiny white specks on thin straight lines.
+- Trees must not be plain brown poles with flat leaf shapes; the whole scene should feel like a hand-painted watercolour, rich but airy, not sparse or diagram-like.
+- Around the middle of the walk (about 3-6s), as the camera drops from the pears to the freesias, the pears overhead and the freesias below should share the frame.
+- Keep: one continuous first-person shot with no cuts, about 10 seconds, start/mute/replay, sound captured in the recording's audio track.
+
+Process: iterate. After each pass, capture frames at several points in the walk, compare them side by side with the label, and keep refining the painting until it is genuinely close. Do not stop at a diagram-like result. When done, save a recording with audio as an artifact, plus a side-by-side comparison image of a few frames next to the label, and report the paths, duration, whether audio is present, and an honest assessment of how close the art style is to the label.
+
+===== USER msg line 3815 =====
+Continue the English Pear & Freesia walkthrough. The previous refinement run was stopped at a deadline. Your newer watercolour plates (v5/v6: leafy boughs, leafy pear trees, botanical freesias) were a clear improvement in painting style, and the user said "the art is looking better though!". Use those plates, cut out from their green backgrounds, as the basis for the scene.
+
+The user's latest feedback: "look at actual pear tree to craft the drawing; same with the field of freesia. find more examples on internet as needed." and "the pears now look too big for the tree so use the references to adjust accordingly. do so for the rest of the video elements too."
+
+Attached images:
+1. The user's own photo of a real pear tree. Use it as the main reference for real pear tree structure and scale.
+2. A labelled sheet of real reference photos: pear orchard rows, pears hanging among leaves, Williams pears on a branch, wild white freesia in meadow grass, a freesia clump in a garden, and white freesia stems with the bent tip and buds in a row.
+3. Her Jo Malone English Pear & Freesia label: the painted watercolour art style to match.
+4. Wild Flowers & Weeds bottles: reference for how freesia is drawn.
+
+What the real references show, to use for structure and scale (the painting style still comes from the label):
+- Pear tree: a short, sturdy, dark trunk that splits into several main limbs, with a broad rounded canopy of dense leaves. The canopy is much wider than the trunk. Leaves are many, small, oval and pointed, in layered clusters.
+- Pears: small relative to the tree. On the user's photo, one pear is only a small fraction of the canopy width, roughly a twentieth or less of the tree's height. Pears hang in small clusters of two to four from thin stems among the leaves, scattered through the canopy, not huge single fruits. Scale every pear down so it matches this ratio against its tree.
+- Ground under pear trees: grass and low plants, with some fallen pears scattered at the base.
+- Orchard: rows of leafy pear trees with a grassy path between rows, trees receding into the distance.
+- Freesia: grows in clumps among grass, with long, narrow, sword-like green leaves rising from the base. Each stem is slender and upright, then bends sideways near the top, and the trumpet-shaped flowers and buds sit in a row along that bent tip, all facing the same way. White freesia has a pale yellow throat. In a field, clumps are scattered through grass at varying heights, loose rather than packed like a hedge.
+
+Apply this to every element in the video: trees, trunks, branches, leaves, pears, fallen pears, freesia stems, freesia leaves, freesia blooms, grass and ground, and the spacing of the orchard rows.
+
+Keep the earlier approved direction:
+- Painted drawing look matching the label: soft translucent watercolour on warm cream paper with visible fibre texture, muted natural palette, soft edges. Not dense or heavily outlined, not illustrated-sticker like, not 3D or low-poly.
+- Leaves on the trees, with pears hanging from branches among the leaves.
+- Many more freesias on the orchard floor, in loose scattered clumps among grass.
+- No warmer amber light at the end; same soft daylight and cream palette throughout. Keep fallen pears among the freesias at the end.
+- One continuous first-person shot, about 10 seconds: start under the branches among pears, eyes drop to freesias at the foot of the same trees with pears still visible overhead, move along at flower height, end with fallen pears among freesia stems.
+- Start, mute and replay still work. Sound captured in the recording's audio track.
+
+Done when: a screen recording of the full playthrough with audio shows the label's watercolour style, leafy pear trees with realistically small pears in clusters, and loose clumps of freesia with bent stems and sword leaves growing among grass. Also save a side-by-side image comparing a few frames with the label and the user's pear tree photo. Report artifact paths, duration, audio presence, and an honest assessment of the scale and style.
+
+===== USER msg line 15751 =====
+Brie's new feedback on the walkthrough, after seeing the 5:16 AM recording (english_pear_freesia_scaled_orchard_walk.mp4):
+
+"the starting scene where theres a bunch of leaves seem weird; just start from walking through the dense garden of pear trees; then when i look down, my fingers run through the bed of freesia"
+
+Changes:
+1. Remove the overhead hanging leaves / canopy curtain at the start. Do not open on a close-up bunch of leaves hanging across the top of the frame.
+2. Open already walking through a dense garden of pear trees: whole leafy pear trees with trunks, full canopies and realistically small pears in clusters, close on both sides, as if walking among them. Keep the painted watercolour label style and the real scale from the pear tree references.
+3. When the view looks down, show the viewer's own fingers, drawn in the same soft watercolour style, running through a dense bed of white freesia. The fingers should brush through the freesia stems and blooms as the walk continues, first person, natural hand scale.
+4. Keep everything else already agreed: painted drawing look matching the label, leaves on the trees, pears small relative to the trees, many freesias in clumps among grass, no warmer amber ending, fallen pears among freesias at the end, one continuous first-person shot of about 10 seconds, sound in the recording, start/mute/replay.
+
+The previous run ended in an error and did not save a newer walkthrough than the 5:16 AM recording. Finish this pass and save a screen recording of the full playthrough with audio, plus a side-by-side of the opening frame and the look-down frame. Keep the work focused and do not generate many unused plate versions. Report the artifact paths, duration, audio, and an honest note on whether the opening no longer shows the leaf curtain and whether the fingers are visible running through the freesia.
+
+===== USER msg line 16240 =====
+Brie's feedback on english_pear_freesia_dense_garden_fingers_walk.mp4 (11.3s, about 15.6 fps):
+
+1. "it looks too choppy currently"
+2. "and ya the hand is weird"
+3. "it should run smooth continously, of me walking through the pear farm"
+
+Fix:
+- The walk must be smooth and continuous from start to finish: one steady forward walk through the pear farm, no stutter, no jumps, no held frames, no sudden changes of speed or camera angle. Record at a constant 30 fps or higher. The current file is about 15.6 fps and a review noted a jump in picture and sound around 7 seconds. Check the recording frame by frame and remove any discontinuity, including in the audio.
+- The hand is weird. In the current recording it is stiff, the fingers never move, and it looks pasted in rather than painted. Draw it in the same soft watercolour style as the orchard, and animate the fingers so that when the view looks down they actually run through the freesia, brushing the stems and blooms, instead of hovering rigidly at the bottom of the frame.
+- Keep what already works: open walking among whole pear trees, with no curtain of hanging leaves at the start. Keep the painted label style, leaves on the trees, pears small relative to the trees, freesia as a dense bed rather than scattered patches, fallen pears at the end, no warmer amber ending, about 10 seconds, sound, and start/mute/replay.
+
+Save a new full playthrough recording with audio and report its path, duration, frame rate, and an honest note on whether the motion is continuous and whether the fingers visibly move through the freesia.
+
+===== USER msg line 16276 =====
+Brie's feedback on english_pear_freesia_dense_garden_fingers_walk.mp4:
+
+1. "it looks too choppy currently"
+2. "and ya the hand is weird"
+3. "it should run smooth continously, of me walking through the pear farm"
+4. "then i kneel down to hold a flower"
+
+Story order now: start already walking smoothly and continuously through the dense pear farm (whole pear trees, no hanging leaf curtain). Then look down and the fingers run through the bed of freesia. Then kneel down and hold a freesia flower.
+
+Fixes:
+- Smooth continuous motion for the whole shot. No stutter, jumps, held frames, or sudden speed changes. Your own notes said an earlier capture had many duplicate frames and a low render rate. Record or render at a constant 30 fps or higher, and check the saved file frame by frame, including the audio, for discontinuities.
+- The hand is weird. It is stiff, the fingers do not move, and it looks pasted in rather than painted. Draw the hand in the same soft watercolour style as the orchard. Animate the fingers so they brush through the freesia, then kneel and hold one freesia flower in the hand. The kneel should be a smooth lowering of the first-person view, still one continuous shot.
+- Keep: painted label style, leaves on the trees, pears small relative to the trees, freesia as a dense bed rather than scattered patches, fallen pears at the end if they still fit after the kneel, no warmer amber ending, sound, start/mute/replay. Length can go a little past 10 seconds if the kneel needs it, but keep it short.
+
+Save a new full playthrough with audio. Report path, duration, frame rate, and an honest note on whether the motion is continuous, whether the hand looks painted and the fingers move, and whether the ending shows kneeling and holding a flower.
+
+===== USER msg line 16628 =====
+Brie reviewed english_pear_freesia_kneel_hold_walk.mp4 and rejected the middle of the shot.
+
+Her words: the walkthrough is weird because it starts with the pear trees, then when the view looks down, suddenly a hand floats and glides through the freesia for a long time, before the screen changes and a random hand appears holding the flower. It does not flow smoothly because of the random hand popping up.
+
+What she wants instead:
+- Remove the scene where the view looks down and a hand runs or glides through the freesia.
+- She should just be walking through the pear trees, with no hand on screen during the walk.
+- Then, at the end, she looks down and squats down, and her hand picks up a freesia.
+- It should feel like one person moving the way a human would: walk, then look down and squat, then one hand comes in and picks the flower. No second hand, no dissolve from a brushing hand into a holding hand, and no cut.
+
+Please review the current recording yourself before changing it. Sampled frames match her description: the opening walk among pear trees has no hand; from roughly 4s to 9s a faint, see-through hand glides over the freesia; the ending hand holding a freesia is solid and painted, and the change between those two hands reads as a jump.
+
+Keep everything she already approved: one continuous shot, painted watercolour on cream paper like the bottle label, real pear-tree and freesia proportions, leaves on the trees, a dense freesia bed, no warmer amber ending, smooth continuous motion at 30 fps, and sound.
+
+If you change the squat or the picking hand, base the pose on real references of a person squatting and picking a flower, not an invented hand.
+
+Done means a new recording, about 10 seconds, saved as an artifact, where: the walk through the pear trees has no hand; there is no long floating or brushing hand; the camera then lowers as if squatting and looking down; and the same single solid painted hand enters once and picks up one freesia. Check the frames yourself and say plainly if the hand still ghosts, pops in, or changes appearance.
+
+===== USER msg line 16984 =====
+Brie reviewed english_pear_freesia_squat_pick_walk.mp4.
+
+She agreed with the remaining problem: the hand reaches in empty, and the freesia appears in its fingers in one frame instead of being picked from the plant.
+
+She also said the freesia looks too stretched out, like a fisheye effect, and that it should look normal. Her screenshot is attached. It is the look-down view of the freesia bed. The clumps fan sideways across the ground, the stems splay outward, and the plants look wider than they are tall.
+
+Please compare that bed with the attached real freesia photos. Real freesia has upright strap-like leaves, and the flowers sit along one side of a stem that arches. Use those as the shape reference. Do not invent a stretched or flattened plant.
+
+Keep the shot she already asked for:
+- Walk through the pear trees with no hand on screen.
+- Then look down and squat.
+- Then one solid painted hand comes in once and picks up a freesia.
+- No floating brushing hand, no second hand, no cut, no dissolve.
+- One continuous shot, painted watercolour on cream paper like the bottle label, real pear-tree proportions, leaves on the trees, no warmer amber ending, smooth motion at 30 fps, and sound.
+
+The pick itself should read as picking: the hand reaches to a freesia that is already growing in the bed, takes it, and holds it. The flower must not pop into empty fingers, and the plant it came from should show that a flower was taken.
+
+Done means a new recording saved as an artifact. Check the frames yourself. Say plainly if the freesia still looks stretched or fisheye, and if the flower still appears in the fingers instead of being picked.
+
+===== USER msg line 18989 =====
+Brie reviewed english_pear_freesia_upright_pick_walk.mp4. The freesia shape is now fine (upright, strap leaves, arching stems) — keep it. The final pick still does not look natural. Please redo ONLY the final scene where the flower is picked.
+
+What is wrong now: the hand reaches in with empty fingers, and around 9.4–9.55s a freesia simply appears in the fingertips. The flowers on the plants around it never change, so nothing is picked. At the end the bloom sits on the fingertips and the hand stays down in the bed.
+
+What Brie wants (her words): "Maybe go to the internet to find clips of people picking flowers or gifs where when you pinch a finger, pull it, the stem actually snaps, then you hold like this small part in where your fingers meet and you bring it close to you."
+
+Real reference found: a first-person stock clip, iStock "POV a man picking a pink flower from a field" — attached as uploads video istock_pov.mp4 (11.7s), plus frame sheets ref_pinch_pull.jpg (about 3.2–5.4s) and ref_lift_close.jpg (about 5.4–9.9s). Study it frame by frame. The motion in it:
+1. The hand comes in from the bottom of the frame and reaches to ONE specific flower that is visible on its plant.
+2. Thumb and index finger close and PINCH the stem just below the bloom. The fingers are visibly in contact with that stem before anything moves.
+3. The hand PULLS (up and slightly toward the camera). The stem bends/goes taut, then SNAPS. The picked flower leaves the plant, and the plant is left behind with the cut stem and no bloom — the neighbouring flowers stay where they were.
+4. The picked flower is held by the short snapped stem, gripped right where the thumb and index finger MEET (the pinch point), with the short stem end sticking out just below the fingers. It is not balanced on the fingertips.
+5. The hand then BRINGS THE FLOWER CLOSE to the viewer/camera: it rises and moves toward the lens, the bloom gets larger in frame and faces the camera, and the clip ends on the flower held up close.
+
+Requirements for the new ending:
+- Keep everything before the pick as it is: walking through the pear trees with no hand, looking down, squatting, one solid hand entering from the bottom. No floating hand, no second hand, no cut.
+- Animate the five beats above continuously and smoothly on one freesia stem in the bed. The freesia must be attached to its plant until the snap, and the plant must visibly lose that bloom at the snap.
+- End with the freesia held by its short stem at the pinch where thumb and index meet, brought close to the camera.
+- Keep the painted watercolour-on-cream-paper style, the upright freesia look, and the existing sound. Keep the clip around 10 seconds; it may run slightly longer (up to about 12s) if the pick and lift need the time to read naturally.
+- Do not thin out the freesia bed further.
+
+Before finishing, extract frames through the ending and verify each beat is visible: fingers touching the stem before the pull, the stem snapping, the plant left without that bloom, the short stem held at the finger pinch, and the flower brought close to the camera. If a beat is missing, fix it before reporting. Do not claim a beat is present unless the frames show it.
+
+Save the recording as english_pear_freesia_snap_pick_walk.mp4 in artifacts and report its path, duration, and the timestamps of each beat (pinch, pull, snap, hold, bring close), plus a frame sheet of the ending.
+
+===== USER msg line 25346 =====
+Brie reviewed english_pear_freesia_snap_pick_walk.mp4 and asked for these changes. Keep everything she already approved: the watercolour-on-cream-paper style, the hand-free walk through the pear trees, looking down and squatting, and the pick itself (pinch the stem, pull, the stem snaps, hold the flower by the short stem where thumb and index meet, bring it close). Keep the freesia naturally proportioned, not stretched.
+
+1. The hand is floating. In her screenshot (attached, and the matching frame at about 11.0s, also attached) the forearm is cut off with a flat end in mid-air, inside the frame, and never reaches an edge. Make the arm continue naturally out of the frame: the forearm and wrist should run off the left or bottom edge of the frame for the whole time the hand is visible, including while it holds the flower and brings it close. No visible cut end of the arm anywhere.
+
+2. The walk at the start is too fast. Make it fewer steps, slower and intentional, like a calm stroll through the orchard. Reduce the forward speed and the step/bob frequency so each step reads as deliberate.
+
+3. At the end, when the flower is picked up, she should take a breath. Add a visible gentle breath (a small rise and settle of the view, as if inhaling while looking at the flower) and include the sound of that breath in the audio. Keep the existing ambient sound otherwise.
+
+4. The freesia fields should extend to the horizon across the whole floor, not just the nearby areas. Cover the ground with freesias from the foreground all the way to the horizon, including between and under the pear trees during the opening walk, with density fading naturally with distance rather than stopping in bare patches.
+
+Render the new video as /opt/cursor/artifacts/english_pear_freesia_slow_walk_breath.mp4, plus a frame sheet showing the hand and arm during the pick and hold, and a frame from the opening walk showing the field to the horizon. In your report, say what changed for each of the four points, the duration, and any point you could not fully fix.
+
+===== USER msg line 25393 =====
+Additional direction from Brie for the revision you are working on (floating arm, slower walk with fewer deliberate steps, a breath with sound after the pick, freesias covering the whole floor to the horizon): "make it 1000% please like an advertisement".
+
+Make the clip feel like a polished perfume advertisement, pushed as far as it can go, while keeping the hand-painted watercolour-on-cream-paper Jo Malone label style she chose. That means cinematic, unhurried, composed shots; soft golden late-summer light; lush, beautiful freesias and pear trees; smooth camera movement with no glitches or flicker; a graceful hand and pick; and sound design that feels like an ad (gentle ambience, and the breath after the pick). Keep the approved storyline and pick beats. If you have already rendered, re-render with this direction.
+
+Output /opt/cursor/artifacts/english_pear_freesia_ad_walk.mp4 plus frame sheets of the opening walk (field to the horizon), the hand and arm during the pick and hold, and the ending. Report what changed for each of her four fixes and for the advertisement feel, the duration, and anything not fully fixed.
+
+===== USER msg line 25826 =====
+Another note from Brie on the perfume walkthrough, to include in the revision you are working on. Her screenshot is attached. She says: "the way the green grass gets cut off is weird; make sure they grow fully".
+
+In the screenshot, the grass tufts along the bottom edge of the picture are sliced off flat by the bottom edge of the frame, so the blades end in a straight cut. Make the grass and freesia plants grow fully: each clump should be a complete plant with its base and full blades, not a partial tuft cut by the frame. Where a plant is near the bottom or side edges, either show the whole clump inside the frame or let it leave the frame naturally without a flat sliced edge. Check the bottom edge and the side edges throughout the clip, including the look-down and pick shots.
+
+Keep all earlier requests: arm runs off the frame edge instead of floating, slower walk with fewer deliberate steps, a breath with sound after the pick, freesias covering the whole floor to the horizon, polished perfume-ad feel, watercolour label style, and the approved pick beats. In your report, say how you fixed the cut-off grass.
+
+===== USER msg line 27591 =====
+Brie's feedback on the latest ad-walk render (english_pear_freesia_ad_walk.mp4), in her words:
+
+"it's so unnatural that the grass just disappears and the flower clumps. it should roll away like a smooth transition similar to how the trees are. the breath is a bit weird. it could be a bit more subtle. and when i breathe in, the way that flower moves is also a bit awkward. it doesn't flow smoothly. the walk is better though."
+
+Please make the next revision:
+1. Grass and freesia clumps must NOT pop in or out. In the current render, whole clumps suddenly vanish as they get close to the camera during the walk (around 4s, 8s, 10s, 12s), apparently because clumps that would cross a frame edge are hidden. Remove that hiding. Clumps should pass the camera and slide out of the bottom and side edges continuously and smoothly as the camera moves, the same way the pear trees scroll past. They should stay fully drawn as they leave the frame (no flat cut edges where a clump meets the bottom edge, but also never vanishing). The square grid of patches and bare square gaps between clumps should not be visible; blend clumps so the ground reads as one continuous field.
+2. Make the breath more subtle: a gentle, soft, natural inhale and exhale in both motion and sound, not a big or loud breath.
+3. During the inhale, the flower's motion is awkward. Make the flower (and the hand holding it) move smoothly and fluidly with the breath, with eased, continuous motion and no jerks, snaps or stiff movement. The hand should feel organic, not like a rigid cutout sliding around.
+4. Keep the walk as it is now; she says it's better.
+
+Keep everything already approved from earlier rounds: painted watercolor on cream paper style, forearm extending off the frame edge (no floating hand), freesia fields extending across the whole floor to the horizon, polished perfume-advertisement feel, upright freesia, natural pinch-and-snap pick. Length: the last render was 22s and dragged; aim closer to about 12-15s without speeding up the walk noticeably, e.g. by tightening the pauses around the look-down, pick and breath.
+
+Verify by rendering and checking frames across the walk that no clump disappears between consecutive frames, and check the ending for smooth flower motion. Deliver the new mp4 plus a contact sheet of the walk and one of the ending breath.
+
+===== USER msg line 35480 =====
+Brie approved a new look for the freesia field. The attached image (bunches_small5.jpg) is the approved mockup. Please make the next revision of the walk so the freesia field matches it.
+
+What she asked for, in order:
+1. The freesias in the last render were way too dense. Thin them so clearly more grass shows between them.
+2. Scatter the freesias randomly, not in even rows or a regular pattern.
+3. Show them as wild freesia. The grass is only a bit taller right where the freesias grow; the rest of the ground is short, normal grass.
+4. Make that grass about 50% shorter than the mockup she first liked.
+5. Make the flowers themselves about 30% smaller.
+6. Scatter the bunches irregularly, in different bunch sizes, because they looked too regular.
+7. Keep bunches small: some bunches had become too big, and the back of the orchard had gone empty. In the approved mockup the bunches are small and uneven (singles, pairs, small groups), the back of the orchard stays filled with small freesias all the way to the horizon, and the nearest bunches are not crowded against the bottom edge.
+
+Match the approved image's density, flower size, bunch sizes and irregular spacing throughout the walk, including the look-down. Keep everything already approved: painted watercolor on cream paper style, clumps staying fully drawn as they slide out of frame like the trees (no popping or vanishing), continuous field with no square gaps, subtle breath, smooth flower motion on the inhale, the same walk pace, about 15s, forearm off the frame edge, upright freesia, natural pick.
+
+Audio: Brie said the last 5 seconds sound really weird. In the last 5 seconds, keep only the bird sound and remove the other sounds there (breath, footsteps, etc.). Keep the audio before that as it is.
+
+Verify with frames from the start, middle and end of the walk against the approved image, and check the audio of the last 5 seconds. Deliver the new mp4 plus a contact sheet comparing a walk frame with the approved mockup.
