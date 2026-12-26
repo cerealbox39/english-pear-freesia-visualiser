@@ -183,6 +183,7 @@ async function beginWalk() {
   }
   // Start the picture only once the orchard sound is running, so the breath
   // and the view stay on the same clock.
+  audio.beginPicture();
   startMs = performance.now();
   playing = true;
 }
@@ -248,6 +249,7 @@ window.__orchardCapture = {
   canvas,
   scene,
   camera,
+  renderer,
   duration: DURATION,
   isPlaying() {
     return playing;

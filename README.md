@@ -1,6 +1,6 @@
 # Jo Malone English Pear & Freesia — Perfume Visualiser: Project Handoff
 
-> Portable backup and resume guide. Last updated **Sat 26 Dec 2026, ~21:35 SGT**.
+> Portable backup and resume guide. Last updated **Sat 26 Dec 2026, ~23:10 SGT** (Run #15 synced, GitHub backup now self-contained).
 > Purpose: if there is ever an outage, start from a new account, pull this repo (and the matching Notion project record), and continue with no lost context.
 
 ---
@@ -23,14 +23,12 @@
 
 | Item | State |
 |---|---|
-| Latest **rendered** video | **rev12**: `outputs/rev12/english_pear_freesia_small_bunches_walk.mp4` (15.03s, 1280x720, 30 fps, AAC audio, 22.4 MB). Rendered 24 Dec ~05:35 SGT. |
-| Latest **pushed** source | Origin repo `brie-dev/tmp-4d90b43003747b4f`, branch `cursor/pear-freesia-visualiser-536c`, commit `d8205daf345b759febae2d46d05033a2fdda4ef1` ("Keep orchard clumps sliding past and soften the closing breath", 24 Dec 00:42 SGT). |
-| **Important mismatch** | The pushed source is the version **before** the approved small-bunches field. The cloud agent transcript shows **no commit or push after 24 Dec 00:42 SGT**, so the code that rendered rev12 (small bunches + birds-only last 5s) was **never pushed**. Treat rev12's video as the visual target, and expect to rebuild the small-bunches field in code from the approved mockup. |
-| Latest WIP assets | 7 watercolour hand-pick pose sprites painted 26 Dec 16:50–16:57 SGT: `assets/hands/wip-2026-12-26/`. |
-| In progress | A follow-up revision ("Run #15") was requested on 26 Dec to fully match the approved freesia layout, fix the finger grip/depth on the stem, add a flower-pluck sound and make the breathing slightly louder. As of this backup, Origin still shows `d8205daf` as the branch tip and no new MP4 has appeared in the cloud agent artifacts. When it finishes, sync its output and commit into this backup. |
-| Approved by Brie? | The freesia **layout mockup** `bunches_small5.jpg` is approved ("this is great!", 24 Dec ~02:38 SGT). The rev12 **video** has not been approved: Brie's 24 Dec review said the field doesn't fully match the freesia layout, and on 26 Dec she said the flower pickup is still weird. |
-
----
+| Latest **rendered** video | **Run #15**: `outputs/rev15/english_pear_freesia_revision_walk.mp4` (15.03s, 1280x720, with audio, 21.0 MB), plus `english_pear_freesia_revision_preview.mp4` (960x540, 2.3 MB), a small-bunches comparison sheet, a pick-sequence strip, and frame grabs. Rendered 26 Dec ~22:50 SGT. Previous render: rev12 in `outputs/rev12/`. |
+| Latest **source** | `src/` is byte-identical (all 133 files, git blob hashes checked) to Origin commit `60fe7e49329e843461f8d7583d32fb01e555b25b` ("Scatter small freesia bunches and lock the pick, pluck, and breath", 26 Dec 22:52 SGT) on branch `cursor/pear-freesia-visualiser-536c`. |
+| What Run #15 changed | Freesia field re-scattered as small irregular bunches to match the approved `bunches_small5.jpg`; pick reworked so the fingers open behind the stem, then index finger, thumb and middle finger pinch and pull, with layered depth passes so the fingers no longer flip in front of / behind the stem; stem-pluck sound at the snap (~11.68s); louder closing breath (~13.8s) with bird calls kept. |
+| Backup completeness | **This GitHub repo is 100% self-contained.** All 97 painted source PNGs in `src/assets/` are full files, each matching its Origin blob hash (37 of them are larger than 256 KiB). The truncated copies in `src-incomplete-do-not-use/` were removed. Nothing needs to be recovered from Origin. |
+| Approved by Brie? | The freesia **layout mockup** `bunches_small5.jpg` is approved ("this is great!", 24 Dec ~02:38 SGT). The Run #15 **video** has not been reviewed by Brie yet. |
+| Permitted next action | Brie reviews `outputs/rev15/english_pear_freesia_revision_walk.mp4` and either approves it as final for Shipmas Day 7 (Tue 29 Dec) or asks for final tweaks. |
 
 ## 3. Complete conversation and iteration log
 
@@ -80,14 +78,15 @@ Approved look: small, uneven bunches (singles, pairs, small groups) scattered ir
 - Result: `english_pear_freesia_small_bunches_walk.mp4` + comparison sheet. Measured here: last 5s mean volume −50.8 dB vs −35.0 dB for the first 5s (consistent with a stripped-back ending).
 - Review (24 Dec): the field does **not fully match** the approved freesia layout; ground looks flatter, flowers read more like small white marks than distinct little bunches.
 
-### 3.4 26 Dec notes (pending in the next revision)
+### 3.4 26 Dec notes (addressed in Run #15)
 
 - **Layout:** fully match the approved brief / `bunches_small5.jpg`.
 - **Hand pickup:** "it's still a little weird how the flower is being picked up. Like the fingers should open up, go behind the stem. Then you use the index finger and the thumb and also maybe a middle finger to pull together. Right now my fingers switch from frame to frame in front and behind the stem really quickly." Evidence sheet: `references/approved/pick_seq.jpg`.
   - Spec: fingers open, go **behind** the stem, then index finger + thumb (+ middle finger) pinch and pull together, with **consistent depth occlusion** (no frame-to-frame flipping in front of / behind the stem).
 - **Sound near the end:** search online and simulate a realistic **flower-pluck** sound.
 - **Breathing:** slightly **louder**, natural breathing sound. Keep the bird chirps.
-- The cloud agent painted 7 new hand poses for this (`assets/hands/wip-2026-12-26/`) but had not exported a new video when this backup was made.
+- The cloud agent painted 7 new hand poses for this (`assets/hands/wip-2026-12-26/`). Run #14 (26 Dec) made those poses but stopped without exporting a video.
+- **Run #15** (finished 26 Dec ~22:52 SGT, Origin commit `60fe7e4`) applied these notes and exported `outputs/rev15/`. Measured here: a peak of −8.2 dB around 11.5–12.1s (the pluck; rev12 was silent there), and the 13.6–15s stretch averages −29.0 dB (rev12: −90.3 dB, near silent), consistent with the louder closing breath plus birds.
 
 ### 3.5 Standing creative rules
 
@@ -111,7 +110,7 @@ Approved look: small, uneven bunches (singles, pairs, small groups) scattered ir
 - **Recording:** the cloud agent rendered MP4s with audio from the page (headless browser capture + ffmpeg). The page exposes the audio capture stream (`audio.captureStream()`).
 - **Mockup tooling:** the freesia layout mockups were composited in Python (PIL/numpy) by cutting painted freesia clumps out of rendered frames (`clumps_small.pkl`, `sprites.pkl`) and re-scattering them over a cleaned background (`small_clean.jpg`).
 
-### 4.2 Source files (`src/`, from Origin commit `d8205daf`)
+### 4.2 Source files (`src/`, identical to Origin commit `60fe7e4`)
 
 | File | Role |
 |---|---|
@@ -122,19 +121,16 @@ Approved look: small, uneven bunches (singles, pairs, small groups) scattered ir
 | `src/js/timeline.js` | Timing constants for the 15s walk |
 | `src/js/audio.js` | Procedural soundtrack |
 | `src/js/assets.js` | Loads painted PNG sprites |
-| `src/assets/*.png` | Painted sprites with transparency |
+| `src/assets/*.png` | All 97 painted sprites with transparency (full files) |
+| `src/assets/*.jpg` | 18 source painting plates kept in the Origin repo's `assets/` |
+| `src/assets/stem-pluck.wav` | Stem-pluck sample (from "Picking Flower" by f4ngy on Freesound, CC BY 4.0) |
+| `src/scripts/` | Render and asset scripts: `render-walk.mjs` (headless frame capture, needs puppeteer-core + Chrome), `record-revision-audio.mjs`, `make-pluck.py`, `paint-lawn.py`, `clean-hand-edges.py`, `extract-thumb.py` |
 | `src/vendor/three.module.min.js` | Three.js r170 |
 | `src/README.md` | Original project README (run/deploy notes) |
 
-### 4.3 Known gap: large source images
+### 4.3 Source images: gap closed
 
-The Origin file reader available for this backup returns at most 256 KiB per file, so **20 painted PNGs larger than 256 KiB could not be exported intact**:
-
-`canopy-bough.png`, `freesia-clump-b.png`, `freesia-clump.png`, `freesia-drift.png`, `freesia-picked.png`, `freesia-stem-b.png`, `freesia-stem-c.png`, `freesia-stem.png`, `hand-brush.png`, `hand-fingers.png`, `hand-hold.png`, `hand-pick-arm.png`, `hand-pick.png`, `orchard-ground.png`, `orchard-row.png`, `overhead-canopy.png`, `paper-grain.png`, `pear-tree-a.png`, `pear-tree-b.png`, `pear-tree-c.png`.
-
-- 11 truncated copies are kept only for reference in `src-incomplete-do-not-use/`. **Do not use them.**
-- To recover them: clone/download the Origin repo directly (`https://origin.cursor.com/brie-dev/tmp-4d90b43003747b4f.git`, branch `cursor/pear-freesia-visualiser-536c`) or have a cloud agent on that repo copy `assets/` out. `assets/painted-plates-history/` holds the earlier JPG painting plates the sprites were cut from, which can be used to re-cut sprites if the originals are lost.
-- `vendor/three.module.min.js` was restored exactly from npm `three@0.170.0` (git blob hash matches `282d1087`).
+The earlier backup could not export painted PNGs larger than 256 KiB, so 20 of them were missing and 11 truncated copies sat in `src-incomplete-do-not-use/`. Run #15 exported all 97 full PNGs (`source-pngs/` and `origin-source-pngs.zip` in the cloud agent artifacts). They are now in `src/assets/`, and every one matches its git blob hash in Origin commit `60fe7e4`. The truncated folder has been removed. `src/` also holds the 18 JPGs and `stem-pluck.wav` from that commit, so it is a complete copy of the source.
 
 ### 4.4 Resource table
 
@@ -153,7 +149,8 @@ The Origin file reader available for this backup returns at most 256 KiB per fil
 | `assets/hands/wip-2026-12-26/` | 7 new hand-pick poses (26 Dec): `hand-pick-open.jpg`, `hand-pick-pinch.jpg`, `hand-open-matched.jpg`, `hand-pick-open-close.jpg`, `hand-side-open.jpg`, `hand-pick-open-v2.jpg`, `hand-pick-half.jpg`. JPG on black background, not yet cut out or wired in. |
 | `assets/hands/earlier-2026-12-23/` | Earlier watercolour hand studies |
 | `assets/painted-plates-history/` | 445 painting plates/variants generated 23 Dec (trees, boughs, freesia, grass, labels) |
-| `outputs/rev12/` | Latest render + small version + comparison sheet + frame grabs + audio spectrograms |
+| `outputs/rev15/` | **Latest render (Run #15)**: full 1280x720 MP4, 960x540 preview, small-bunches comparison vs approved mockup, pick-sequence strip, look-down, pick-open, pick-snap, hold-close, walk-start and 4.5s frame grabs |
+| `outputs/rev12/` | Previous render + small version + comparison sheet + frame grabs + audio spectrograms |
 | `outputs/history/` | Every earlier render and contact sheet, plus `full.wav`, `last5.wav`, `spec_last5.png` audio checks |
 | `history/cloud-agent-prompts/cloud_agent_user_prompts.txt` | Every instruction sent to the cloud agent, verbatim |
 
@@ -161,7 +158,8 @@ The Origin file reader available for this backup returns at most 256 KiB per fil
 
 ## 5. Versions: working files and outputs
 
-- **Origin repo:** `brie-dev/tmp-4d90b43003747b4f` (private), branch `cursor/pear-freesia-visualiser-536c`, latest pushed commit `d8205daf345b759febae2d46d05033a2fdda4ef1`. `main` is the empty initial commit `6cc185e9`.
+- **GitHub backup (canonical portable copy):** private repo `cerealbox39/english-pear-freesia-visualiser`, branch `main`, self-contained.
+- **Origin repo (original working copy, no longer needed):** `brie-dev/tmp-4d90b43003747b4f` (private), branch `cursor/pear-freesia-visualiser-536c`, latest commit `60fe7e49329e843461f8d7583d32fb01e555b25b`. `main` is the empty initial commit `6cc185e9`.
 - **Cloud agent:** `bc-80827dbf-5b12-5405-af9c-f98bdd83536c` (https://cursor.com/agents/bc-80827dbf-5b12-5405-af9c-f98bdd83536c).
 - **Commit history on the branch (SGT):**
   - 23 Dec 02:38 `0a7491ce` Add a first-person English Pear and Freesia orchard walk
@@ -173,24 +171,26 @@ The Origin file reader available for this backup returns at most 256 KiB per fil
   - 23 Dec 16:19 `9f59e110` Snap the freesia stem and bring the picked flower close
   - 23 Dec 18:18 `fe78a314` Slow the orchard walk and keep grass clumps whole
   - 23 Dec 20:15 `4c7d71e3` Keep orchard clumps sliding past and ease the closing breath
-  - 24 Dec 00:42 `d8205daf` Keep orchard clumps sliding past and soften the closing breath ← latest pushed
-- **Latest rendered output:** rev12 `outputs/rev12/english_pear_freesia_small_bunches_walk.mp4` (15.03s, 1280x720, 22.4 MB), `small_bunches_walk_small.mp4` (854x480, 2.9 MB), `english_pear_freesia_small_bunches_comparison.jpg`.
+  - 24 Dec 00:42 `d8205daf` Keep orchard clumps sliding past and soften the closing breath
+  - 26 Dec 22:52 `60fe7e4` Scatter small freesia bunches and lock the pick, pluck, and breath ← latest, copied into `src/`
+- **Latest rendered output:** Run #15 `outputs/rev15/english_pear_freesia_revision_walk.mp4` (15.03s, 1280x720, 21.0 MB) and `english_pear_freesia_revision_preview.mp4` (960x540, 2.3 MB).
+- **Previous render:** rev12 `outputs/rev12/english_pear_freesia_small_bunches_walk.mp4` (15.03s, 1280x720, 22.4 MB), `small_bunches_walk_small.mp4` (854x480, 2.9 MB), `english_pear_freesia_small_bunches_comparison.jpg`.
 - **Latest WIP assets:** the 7 hand poses from 26 Dec in `assets/hands/wip-2026-12-26/`.
-- **Next output:** the 26 Dec follow-up revision should produce the updated MP4 and ideally a commit; add both here when available.
+- **Awaiting:** Brie's review of the Run #15 video.
 
 ---
 
 ## 6. Outage recovery / resume playbook
 
-1. Open the Notion project record **Jo Malone English Pear & Freesia perfume visualiser** in the Projects database and download the backup files attached there (start with `perfume-backup-5mb-01.zip`). If a private GitHub repo `english-pear-freesia-visualiser` exists by then, clone that instead.
+1. Clone the private GitHub repo: `git clone https://github.com/cerealbox39/english-pear-freesia-visualiser.git` (needs access to the `cerealbox39` account). It contains everything, including the full source. The Notion project record **Jo Malone English Pear & Freesia perfume visualiser** in the Projects database has the checkpoint history and the earlier backup zips as a second copy.
 2. Read this file top to bottom, especially section 2 (status) and section 3 (decisions).
 3. Look at, in this order:
-   - `outputs/rev12/english_pear_freesia_small_bunches_walk.mp4` (latest render) and `outputs/rev12/english_pear_freesia_small_bunches_comparison.jpg`
+   - `outputs/rev15/english_pear_freesia_revision_walk.mp4` (latest render), `outputs/rev15/english_pear_freesia_revision_small_bunches_comparison.jpg` and `outputs/rev15/english_pear_freesia_revision_pick_sequence_strip.jpg`
    - `references/approved/bunches_small5.jpg` (approved field)
    - `references/approved/pick_seq.jpg` (finger depth problem)
    - `assets/hands/wip-2026-12-26/` (new hand poses)
    - `references/style/jo-malone-style-inventory.jpg` and `references/real-life/`
-4. Recover the full `src/assets/` PNGs from Origin if possible (section 4.3).
+4. `src/` is complete (section 4.3); nothing needs recovering from Origin.
 5. Run locally: `cd src && python3 -m http.server 4173`.
 6. Give a new agent the starter prompt below, with the reference images attached.
 
@@ -204,10 +204,11 @@ Goal: a ~15s first-person walk through a pear orchard, painted watercolour on wa
 (Jo Malone label style, freesia in Wild Flowers & Weeds botanical style), ending with one hand
 picking a freesia and a gentle breath. Shipmas 2026 Day 7.
 
-Start from src/ (Origin commit d8205daf). Note: that code predates the approved small-bunches
-field; the latest render is outputs/rev12/english_pear_freesia_small_bunches_walk.mp4.
+Start from src/ (identical to Origin commit 60fe7e4, Run #15). The latest render is
+outputs/rev15/english_pear_freesia_revision_walk.mp4, which applied the 26 Dec notes below.
+First check whether Brie has reviewed it; only change what she asks for.
 
-Do the 26 Dec notes:
+The 26 Dec notes (applied in Run #15):
 1. Make the freesia field fully match references/approved/bunches_small5.jpg: small uneven
    bunches (singles, pairs, small groups), irregular scatter, short grass with slightly taller
    grass only at freesia bases, back of the orchard filled to the horizon, nearest bunches not
@@ -233,14 +234,13 @@ and deliver the new MP4 plus comparison sheets.
 
 ## 7. Backup status
 
-- Local package assembled at `/workspace/perfume-handoff/repo/` on 26 Dec 2026 (full copy, 441 MB, `perfume-backup-full.zip`, including the original rev12 22.4 MB MP4 and original-quality history renders).
-- **GitHub:** not pushed. See the Notion record for the current state.
-- **Notion:** the project record holds this handoff plus the backup as 88 zip files, `perfume-backup-5mb-01.zip` to `perfume-backup-5mb-88.zip`. This workspace caps uploads at 5 MiB, so every zip is under 4.7 MB. Every zip extracts into the same `english-pear-freesia-visualiser/` folder:
+- **GitHub (primary portable copy):** private repo https://github.com/cerealbox39/english-pear-freesia-visualiser, branch `main`. First backup commit `b7c0728` (26 Dec). The Run #15 sync adds `outputs/rev15/`, the `60fe7e4` source, and all 97 full painted source PNGs, making the repo self-contained with no Origin dependency.
+- **Notion:** the project record holds the checkpoint history, this handoff, and the earlier backup as 88 zip files, `perfume-backup-5mb-01.zip` to `perfume-backup-5mb-88.zip`. Those zips were made **before** Run #15, so they do not contain `outputs/rev15/` or the full source PNGs; use GitHub for the latest version. This workspace caps uploads at 5 MiB, so every zip is under 4.7 MB. Every zip extracts into the same `english-pear-freesia-visualiser/` folder:
   - `-01` (core): this handoff, `SPLIT_FILES.md`, all hand sprites, the rev12 comparison sheet, cloud agent prompts.
   - `-02` to `-05`: the rev12 full 1280x720 video, re-encoded at CRF 20 and split into 4 pieces.
-  - `-06` to `-07`: approved references (`bunches_small5.jpg`, `pick_seq.jpg`, `small_clean.jpg`, clump data), the rev12 480p video and frame grabs, and `src/`.
-  - `-08` to `-16`: field mockups, pick-motion clips, real-life photos, style inventory, truncated source copies (reference only), start of history outputs.
+  - `-06` to `-07`: approved references (`bunches_small5.jpg`, `pick_seq.jpg`, `small_clean.jpg`, clump data), the rev12 480p video and frame grabs, and the older `src/`.
+  - `-08` to `-16`: field mockups, pick-motion clips, real-life photos, style inventory, truncated source copies (obsolete), start of history outputs.
   - `-17` to `-59`: earlier renders and sheets (`outputs/history/`). Videos over ~18 MB were re-encoded (CRF 21, ad walk CRF 24).
   - `-59` to `-88`: 445 painting plates (`assets/painted-plates-history/`).
 - Large videos are stored as pieces (`<name>.mp4.part00`, `.part01`, ...). After unzipping, rejoin each one as described in `SPLIT_FILES.md`: `cat <file>.part00 <file>.part01 ... > <file>`, then check its sha256 against that file.
-- To restore: download every zip into one folder and run `unzip -o 'perfume-backup-5mb-*.zip'` (`-o` because 13 hand sprites appear in both part 01 and the plates parts; the copies are identical), then rejoin the split videos.
+- To restore from Notion: download every zip into one folder and run `unzip -o 'perfume-backup-5mb-*.zip'` (`-o` because 13 hand sprites appear in both part 01 and the plates parts; the copies are identical), then rejoin the split videos.

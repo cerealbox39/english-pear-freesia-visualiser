@@ -22,6 +22,9 @@ export const HAND_IN = 10.05;
 export const REACH_END = 10.75;
 export const PINCH_TURN_START = 10.55;
 export const PINCH_TURN_END = 11.05;
+// Fingers stay open through the reach, then close around the stem.
+export const FINGER_CLOSE_START = 10.78;
+export const FINGER_CLOSE_END = 11.12;
 export const PULL_START = 11.15;
 export const PULL_END = 11.55;
 export const SNAP_AT = 11.68;

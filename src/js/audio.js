@@ -1,4 +1,4 @@
-import { DURATION, BREATH_START, BREATH_END, breathAmount } from "./timeline.js";
+import { DURATION, BREATH_START, BREATH_END, SNAP_AT, breathAmount } from "./timeline.js";
 
 function clamp01(v) {
   return Math.min(1, Math.max(0, v));
@@ -61,6 +61,11 @@ export class OrchardAudio {
     this.nodes = [];
     this.timers = [];
     this.gains = {};
+    this.playedLeaves = new Set();
+    this.playedBirds = new Set();
+    this.pluckPlayed = false;
+    this.pictureStarted = false;
+    this.pictureOrigin = 0;
   }
 
   async start() {
@@ -102,14 +107,31 @@ export class OrchardAudio {
     this.bus.connect(dry);
     this.bus.connect(convolver);
 
+    // Orchard bed, breath, and leaf sounds sit on their own bus so the last
+    // five seconds can keep the bird calls and drop everything else, including
+    // the bed's reverb tail.
+    this.bedBus = ctx.createGain();
+    this.bedBus.gain.value = 1;
+    this.bedBus.connect(dry);
+    this.bedConvolver = ctx.createConvolver();
+    this.bedConvolver.buffer = convolver.buffer;
+    this.bedWet = ctx.createGain();
+    this.bedWet.gain.value = 0.22;
+    this.bedBus.connect(this.bedConvolver);
+    this.bedConvolver.connect(this.bedWet);
+    this.bedWet.connect(compressor);
+
     this.noiseBuffer = makePinkNoise(ctx);
+    this.pluckBuffer = await this.loadPluckSample();
+    this.playedLeaves = new Set();
+    this.playedBirds = new Set();
+    this.pluckPlayed = false;
     this.buildBreeze();
     this.buildFreshAir();
     this.buildFloralPad();
     this.buildHum();
     this.buildBees();
     this.buildBreath();
-    this.scheduleSceneEvents();
 
     const now = ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
@@ -119,6 +141,17 @@ export class OrchardAudio {
     }
     this.running = true;
     this.startedAt = now;
+    this.pictureStarted = false;
+    this.pictureOrigin = 0;
+  }
+
+  // Lock scene sounds to the picture start on the audio clock. Waiting for the
+  // next animation frame let a slow pick frame push the stem snap late.
+  beginPicture() {
+    if (!this.ctx || !this.running || this.pictureStarted) return;
+    this.pictureStarted = true;
+    this.pictureOrigin = this.ctx.currentTime;
+    this.scheduleSceneEvents();
   }
 
   loopNoise() {
@@ -142,7 +175,7 @@ export class OrchardAudio {
     gain.gain.value = 0.18;
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(this.bus);
+    gain.connect(this.bedBus);
 
     const lfo = ctx.createOscillator();
     lfo.frequency.value = 0.13;
@@ -179,7 +212,7 @@ export class OrchardAudio {
     src.connect(high);
     high.connect(air);
     air.connect(gain);
-    gain.connect(this.bus);
+    gain.connect(this.bedBus);
     this.nodes.push(high, air, gain);
     this.gains.fresh = gain;
   }
@@ -188,7 +221,7 @@ export class OrchardAudio {
     const ctx = this.ctx;
     const gain = ctx.createGain();
     gain.gain.value = 0.0001;
-    gain.connect(this.bus);
+    gain.connect(this.bedBus);
 
     const freqs = [392.0, 493.88, 587.33];
     freqs.forEach((freq, i) => {
@@ -219,7 +252,7 @@ export class OrchardAudio {
     filter.type = "lowpass";
     filter.frequency.value = 280;
     gain.connect(filter);
-    filter.connect(this.bus);
+    filter.connect(this.bedBus);
 
     [82.4, 123.5, 164.8].forEach((freq, i) => {
       const osc = ctx.createOscillator();
@@ -260,7 +293,7 @@ export class OrchardAudio {
       gain.gain.value = 0.0001;
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(this.bus);
+      gain.connect(this.bedBus);
       osc.start();
       am.start();
       this.nodes.push(osc, am, amGain, filter, gain);
@@ -269,19 +302,46 @@ export class OrchardAudio {
   }
 
   scheduleSceneEvents() {
-    const leafTimes = [0.4, 1.6, 2.9, 4.3, 5.8, 7.4, 9.1, 10.8];
-    leafTimes.forEach((t) => this.later(t, () => this.playLeaves(0.07)));
-
-    const birdTimes = [3.2, 6.4, 9.6, 12.4];
-    birdTimes.forEach((t, i) => this.later(t, () => this.playBird(i)));
+    const origin = this.pictureOrigin;
+    const leafTimes = [0.4, 1.6, 2.9, 4.3, 5.8, 7.4, 9.1];
+    leafTimes.forEach((time) => {
+      this.playedLeaves.add(time);
+      this.playLeaves(0.07, origin + time);
+    });
+    const birdTimes = [3.2, 6.4, 9.6, 12.4, 13.55, 14.35];
+    birdTimes.forEach((time, index) => {
+      this.playedBirds.add(time);
+      this.playBird(index, origin + time);
+    });
+    this.pluckPlayed = true;
+    this.playStemPluck(origin + SNAP_AT);
   }
 
-  later(seconds, fn) {
-    const id = window.setTimeout(fn, seconds * 1000);
-    this.timers.push(id);
+  // Scene sounds are scheduled on the audio clock at picture start. This
+  // fallback only covers a cue that was not scheduled.
+  cueSceneEvents(t) {
+    if (this.pictureStarted) return;
+    const leafTimes = [0.4, 1.6, 2.9, 4.3, 5.8, 7.4, 9.1];
+    leafTimes.forEach((time) => {
+      if (t >= time && !this.playedLeaves.has(time)) {
+        this.playedLeaves.add(time);
+        this.playLeaves(0.07);
+      }
+    });
+    const birdTimes = [3.2, 6.4, 9.6, 12.4, 13.55, 14.35];
+    birdTimes.forEach((time, index) => {
+      if (t >= time && !this.playedBirds.has(time)) {
+        this.playedBirds.add(time);
+        this.playBird(index);
+      }
+    });
+    if (t >= SNAP_AT && !this.pluckPlayed) {
+      this.pluckPlayed = true;
+      this.playStemPluck();
+    }
   }
 
-  playLeaves(level) {
+  playLeaves(level, when) {
     if (!this.ctx || !this.running) return;
     const ctx = this.ctx;
     const src = ctx.createBufferSource();
@@ -290,14 +350,14 @@ export class OrchardAudio {
     filter.type = "highpass";
     filter.frequency.value = 1800;
     const gain = ctx.createGain();
-    const now = ctx.currentTime;
+    const now = when ?? ctx.currentTime;
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.exponentialRampToValueAtTime(level, now + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(this.bus);
-    src.start();
+    gain.connect(this.bedBus);
+    src.start(now);
     src.stop(now + 0.32);
   }
 
@@ -313,19 +373,140 @@ export class OrchardAudio {
     gain.gain.exponentialRampToValueAtTime(0.018, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
     osc.connect(gain);
-    gain.connect(this.bus);
+    gain.connect(this.bedBus);
     osc.start();
     osc.stop(now + 0.38);
   }
 
-  playBird(index) {
+  async loadPluckSample() {
+    try {
+      const response = await fetch("./assets/stem-pluck.wav", { cache: "no-store" });
+      if (!response.ok) return null;
+      const bytes = await response.arrayBuffer();
+      return await this.ctx.decodeAudioData(bytes.slice(0));
+    } catch (err) {
+      console.warn("Stem pluck sample could not load", err);
+      return null;
+    }
+  }
+
+  playStemPluck(when) {
+    if (!this.ctx || !this.running) return;
+    const ctx = this.ctx;
+    const now = when ?? ctx.currentTime;
+
+    // Real stem-snap sample, trimmed so the fibrous break lands on the detach.
+    if (this.pluckBuffer) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.pluckBuffer;
+      const high = ctx.createBiquadFilter();
+      high.type = "highpass";
+      high.frequency.value = 700;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.72, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + this.pluckBuffer.duration);
+      src.connect(high);
+      high.connect(gain);
+      gain.connect(this.bus);
+      src.start(now);
+      src.stop(now + this.pluckBuffer.duration + 0.02);
+    }
+
+    // If the recorded snap is unavailable, fall back to a short fibrous
+    // synthesis matched to the same reference break.
+    if (!this.pluckBuffer) {
+    const tickLen = Math.floor(ctx.sampleRate * 0.016);
+    const tickBuf = ctx.createBuffer(1, tickLen, ctx.sampleRate);
+    const tickData = tickBuf.getChannelData(0);
+    for (let i = 0; i < tickLen; i += 1) {
+      const env = Math.exp(-i / (ctx.sampleRate * 0.0028));
+      tickData[i] = (Math.random() * 2 - 1) * env;
+    }
+    const tick = ctx.createBufferSource();
+    tick.buffer = tickBuf;
+    const tickHigh = ctx.createBiquadFilter();
+    tickHigh.type = "highpass";
+    tickHigh.frequency.value = 3600;
+    const tickBand = ctx.createBiquadFilter();
+    tickBand.type = "bandpass";
+    tickBand.frequency.value = 6200;
+    tickBand.Q.value = 0.85;
+    const tickGain = ctx.createGain();
+    tickGain.gain.setValueAtTime(0.0001, now);
+    tickGain.gain.exponentialRampToValueAtTime(0.22, now + 0.0015);
+    tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
+    tick.connect(tickHigh);
+    tickHigh.connect(tickBand);
+    tickBand.connect(tickGain);
+    tickGain.connect(this.bus);
+    tick.start(now);
+    tick.stop(now + 0.018);
+
+    const snapLen = Math.floor(ctx.sampleRate * 0.11);
+    const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
+    const snapData = snapBuf.getChannelData(0);
+    for (let i = 0; i < snapLen; i += 1) {
+      const env = Math.exp(-i / (ctx.sampleRate * 0.016));
+      // A couple of irregular fibre tears inside the snap, not a flat hiss.
+      const tear = i % 37 < 3 ? 1.7 : 1;
+      snapData[i] = (Math.random() * 2 - 1) * env * tear;
+    }
+    const snap = ctx.createBufferSource();
+    snap.buffer = snapBuf;
+    const snapHigh = ctx.createBiquadFilter();
+    snapHigh.type = "highpass";
+    snapHigh.frequency.value = 1200;
+    const snapBand = ctx.createBiquadFilter();
+    snapBand.type = "bandpass";
+    // Reference stem breaks peak near 2.4 kHz, with a short fibrous tail.
+    snapBand.frequency.value = 2450;
+    snapBand.Q.value = 0.85;
+    const snapGain = ctx.createGain();
+    snapGain.gain.setValueAtTime(0.0001, now);
+    snapGain.gain.exponentialRampToValueAtTime(0.24, now + 0.0025);
+    snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.092);
+    snap.connect(snapHigh);
+    snapHigh.connect(snapBand);
+    snapBand.connect(snapGain);
+    snapGain.connect(this.bus);
+    snap.start(now);
+    snap.stop(now + 0.095);
+    }
+
+    const rustleLen = Math.floor(ctx.sampleRate * 0.16);
+    const rustleBuf = ctx.createBuffer(1, rustleLen, ctx.sampleRate);
+    const rustleData = rustleBuf.getChannelData(0);
+    for (let i = 0; i < rustleLen; i += 1) {
+      const env = Math.sin((Math.PI * i) / rustleLen) ** 1.4;
+      rustleData[i] = (Math.random() * 2 - 1) * env;
+    }
+    const rustle = ctx.createBufferSource();
+    rustle.buffer = rustleBuf;
+    const rustleFilter = ctx.createBiquadFilter();
+    rustleFilter.type = "bandpass";
+    rustleFilter.frequency.value = 2800;
+    rustleFilter.Q.value = 0.7;
+    const rustleGain = ctx.createGain();
+    const rustleAt = now + 0.012;
+    rustleGain.gain.setValueAtTime(0.0001, rustleAt);
+    rustleGain.gain.exponentialRampToValueAtTime(this.pluckBuffer ? 0.032 : 0.055, rustleAt + 0.02);
+    rustleGain.gain.exponentialRampToValueAtTime(0.0001, rustleAt + 0.14);
+    rustle.connect(rustleFilter);
+    rustleFilter.connect(rustleGain);
+    rustleGain.connect(this.bus);
+    rustle.start(rustleAt);
+    rustle.stop(rustleAt + 0.16);
+  }
+
+  playBird(index, when) {
     if (!this.ctx || !this.running) return;
     const ctx = this.ctx;
     const pan = ctx.createStereoPanner();
     pan.pan.value = index % 2 === 0 ? -0.45 : 0.5;
     pan.connect(this.bus);
 
-    const now = ctx.currentTime;
+    const now = when ?? ctx.currentTime;
     for (let n = 0; n < 3; n += 1) {
       const osc = ctx.createOscillator();
       osc.type = "sine";
@@ -348,47 +529,71 @@ export class OrchardAudio {
   buildBreath() {
     const ctx = this.ctx;
     const src = this.loopNoise();
+    // Keep the inhale in the nasal mid band. A highpass stops the low rumble
+    // that sat under the earlier breath, and the breath stays off the orchard
+    // bed so it can still be heard after that bed drops away.
+    const high = ctx.createBiquadFilter();
+    high.type = "highpass";
+    high.frequency.value = 720;
+    high.Q.value = 0.7;
     const filter = ctx.createBiquadFilter();
     filter.type = "bandpass";
-    filter.frequency.value = 1480;
-    filter.Q.value = 0.62;
+    filter.frequency.value = 1380;
+    filter.Q.value = 0.72;
     const gain = ctx.createGain();
     gain.gain.value = 0.0001;
-    src.connect(filter);
+    src.connect(high);
+    high.connect(filter);
     filter.connect(gain);
     gain.connect(this.bus);
-    this.nodes.push(filter, gain);
+    this.nodes.push(high, filter, gain);
     this.gains.breath = gain;
     this.breathFilter = filter;
   }
 
   setProgress(t) {
     if (!this.ctx || !this.running) return;
+    this.cueSceneEvents(t);
     const { pear, freesia, woods } = stageWeights(t);
     const now = this.ctx.currentTime;
     const fadeStart = DURATION - 0.38;
     const fade = t > fadeStart ? 1 - smoothstep(fadeStart, DURATION, t) : 1;
-    // A quiet breath sits over the orchard bed, then the bed returns as it settles.
+    // After the flower is close, the orchard bed drops away so the ending is
+    // the inhale and the bird calls, without a continuous low rumble.
+    const ending = smoothstep(12.45, 13.05, t);
+    const bed = 1 - ending;
+    if (this.bedBus) {
+      this.bedBus.gain.cancelScheduledValues(now);
+      this.bedBus.gain.setTargetAtTime(Math.max(bed, 0.0001), now, 0.06);
+    }
+    if (this.bedWet) {
+      this.bedWet.gain.cancelScheduledValues(now);
+      this.bedWet.gain.setTargetAtTime(Math.max(0.22 * bed, 0.0001), now, 0.06);
+    }
+    // A gentle inhale as the flower comes close. It stays clearly audible
+    // after the bed has gone, and it is filtered above the low rumble.
     const breath = breathAmount(t);
-    const breathDuck = 1 - 0.18 * breath;
+    const breathDuck = 1 - 0.22 * breath;
     const span = Math.max(BREATH_END - BREATH_START, 0.001);
     const breathU = Math.min(1, Math.max(0, (t - BREATH_START) / span));
     const inhaling = breathU < 0.5;
     if (this.gains.breath && this.breathFilter) {
-      const level = breath * (inhaling ? 0.042 : 0.028);
-      this.gains.breath.gain.setTargetAtTime(Math.max(level, 0.0001), now, 0.045);
-      this.breathFilter.frequency.setTargetAtTime(inhaling ? 1520 : 940, now, 0.08);
+      const level = breath * (inhaling ? 0.68 : 0.38);
+      this.gains.breath.gain.setTargetAtTime(Math.max(level, 0.0001), now, 0.04);
+      this.breathFilter.frequency.setTargetAtTime(inhaling ? 1460 : 1080, now, 0.08);
     }
 
-    this.gains.breeze.gain.setTargetAtTime((0.15 * pear + 0.095 * freesia + 0.065 * woods) * fade * breathDuck, now, 0.08);
-    this.gains.fresh.gain.setTargetAtTime((0.046 * pear + 0.016 * freesia) * fade * breathDuck, now, 0.08);
-    this.gains.floral.gain.setTargetAtTime(0.82 * freesia * fade * breathDuck, now, 0.12);
-    this.gains.hum.gain.setTargetAtTime(0.78 * woods * fade * breathDuck, now, 0.14);
+    this.gains.breeze.gain.setTargetAtTime((0.15 * pear + 0.095 * freesia + 0.065 * woods) * fade * breathDuck * bed, now, 0.08);
+    this.gains.fresh.gain.setTargetAtTime((0.046 * pear + 0.016 * freesia) * fade * breathDuck * bed, now, 0.08);
+    this.gains.floral.gain.setTargetAtTime(0.82 * freesia * fade * breathDuck * bed, now, 0.12);
+    // The pick stays on the freesia lawn. The old low hum read as a rumble
+    // through the last five seconds, so it stays out of the ending.
+    this.gains.hum.gain.setTargetAtTime(0.0001, now, 0.14);
 
     this.beeGains.forEach((gain, i) => {
       const nearby = pear * (i === 0 ? 0.018 : 0.005);
       const drowsy = woods * (0.012 + i * 0.003);
-      const level = (nearby + drowsy) * fade;
+      const level = (nearby + drowsy) * fade * bed;
       gain.gain.setTargetAtTime(Math.max(level, 0.0001), now, 0.12);
     });
 
@@ -414,6 +619,11 @@ export class OrchardAudio {
     this.running = false;
     this.timers.forEach((id) => window.clearTimeout(id));
     this.timers = [];
+    this.playedLeaves = new Set();
+    this.playedBirds = new Set();
+    this.pluckPlayed = false;
+    this.pictureStarted = false;
+    this.pictureOrigin = 0;
     this.nodes.forEach((node) => {
       try {
         if (typeof node.stop === "function") node.stop();
@@ -432,6 +642,9 @@ export class OrchardAudio {
     }
     this.ctx = null;
     this.master = null;
+    this.bedBus = null;
+    this.bedWet = null;
+    this.bedConvolver = null;
     this.gains = {};
     this.beeGains = [];
   }
