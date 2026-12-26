@@ -585,8 +585,10 @@ export class OrchardAudio {
       this.breathFilter.frequency.setTargetAtTime(inhaling ? 1460 : 1080, now, 0.08);
     }
 
-    this.gains.breeze.gain.setTargetAtTime((0.15 * pear + 0.095 * freesia + 0.065 * woods) * fade * breathDuck * bed, now, 0.08);
-    this.gains.fresh.gain.setTargetAtTime((0.046 * pear + 0.016 * freesia) * fade * breathDuck * bed, now, 0.08);
+    // rev17: opening breeze/static bed about 6 dB softer, a gentle breezy walk.
+    this.gains.breeze.gain.setTargetAtTime((0.15 * pear + 0.095 * freesia + 0.065 * woods) * fade * breathDuck * bed * 0.5012, now, 0.08);
+    // rev17: tame the airy high hiss (band around 5.4 kHz) by about 8 dB.
+    this.gains.fresh.gain.setTargetAtTime((0.046 * pear + 0.016 * freesia) * fade * breathDuck * bed * 0.3981, now, 0.08);
     this.gains.floral.gain.setTargetAtTime(0.82 * freesia * fade * breathDuck * bed, now, 0.12);
     // The pick stays on the freesia lawn. The old low hum read as a rumble
     // through the last five seconds, so it stays out of the ending.
