@@ -264,3 +264,19 @@ The released version is still rev19 on `main` (`88cffa3`). This branch (`rev20-w
 2. Re-encode at 1280×720, 30 fps, about 21.03s, using the UNCHANGED rev19 audio (which is the same as rev18).
 3. Write `outputs/rev20/english_pear_freesia_rev20_full.mp4` and a 960×540 `_preview.mp4`.
 4. Brie wants a preview before any final render. Send her stills or zooms first.
+
+## rev20 rendered (27 Dec 2026)
+
+Brie approved the stem stills for frames 378 and 396 (28 Dec ~01:32 SGT). rev20 is in `outputs/rev20/`:
+`english_pear_freesia_rev20_full.mp4` (1280x720, 30 fps, 631 frames, 21.03s, rev19 audio copied unchanged, audio MD5 identical)
+and `english_pear_freesia_rev20_preview.mp4` (960x540), plus `stem_fix_378_zoom.jpg`, `stem_fix_396_zoom.jpg`,
+`pick_sequence_strip.jpg` (frames 366–409, rev19 vs rev20) and `hand_hollows_compare.jpg`.
+
+- **Stem:** the original painted stem (taken from rev19's own clean frames, not repainted) is drawn in front of the index,
+  middle and ring fingers and behind the thumb and palm for frames 366–409 (12.2–13.63s). Only the picked stem moves in front;
+  the neighbouring bud stem and leaves stay behind the fingers as in rev19, because they still overlap the fingers during the
+  lift and would otherwise flip. At the snap (frame 410) the stem is already behind the thumb, so there is no flip.
+- **Hand hollows:** no script existed, so it was rebuilt as a colour table fitted from `previews/hand_hollows_compare.jpg`
+  (which is rev19 frame 381) and applied to the hand from 11.3s until the end card covers the hand (~20s), so there is no
+  colour jump at 17.2s.
+- Scripts: `rev20-wip/scripts/rev20_final/` (see its README).
