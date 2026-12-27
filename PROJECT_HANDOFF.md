@@ -244,3 +244,23 @@ and deliver the new MP4 plus comparison sheets.
   - `-59` to `-88`: 445 painting plates (`assets/painted-plates-history/`).
 - Large videos are stored as pieces (`<name>.mp4.part00`, `.part01`, ...). After unzipping, rejoin each one as described in `SPLIT_FILES.md`: `cat <file>.part00 <file>.part01 ... > <file>`, then check its sha256 against that file.
 - To restore from Notion: download every zip into one folder and run `unzip -o 'perfume-backup-5mb-*.zip'` (`-o` because 13 hand sprites appear in both part 01 and the plates parts; the copies are identical), then rejoin the split videos.
+
+## Current state (28 Dec 2026), rev20 work in progress
+
+The released version is still rev19 on `main` (`88cffa3`). This branch (`rev20-wip`) holds the unfinished rev20 work: scripts in `rev20-wip/scripts/` and preview images in `rev20-wip/previews/`. The large frame folders were not pushed, so re-extract frames from `outputs/rev19/english_pear_freesia_rev19_full.mp4` (30 fps).
+
+### Approved by Brie
+- **Back-of-hand hollows:** the blue-grey shading that shows the bone hollows on the back of the hand was too dark. A lighter, warmer version is approved; see `previews/hand_hollows_compare.jpg` (frame 382, 12.70s). Apply it across the hand shots (about 11.3–17.2s).
+
+### Stem: still open, the main thing left to do
+- **The problem in rev19:** for about 0.5s (around 12.5–13.3s, frames 375–399), the fingers pass through the stem "like magic".
+- **Rejected v1:** a stem painted over the fingers. It looked like a bright mint stripe (`previews/stem_fix_*`).
+- **Rejected v2:** a grey-sage repaint (`previews/stem_fix_v2_zoom.jpg`). It looks pasted on, with the wrong colour and texture.
+- **Brie's rule (must follow):** "it should be like ur finger goes behind the original flower stem and picks it up." Keep the ORIGINAL painted stem pixels, taken from clean-plate frames or scene layers, and draw them IN FRONT of the index and middle fingers from about 12.2 to 13.6s. The fingers slide behind the stem and then pinch it, and the stem sits behind the thumb at the pinch. Nothing gets repainted, and the stem must never flip between in front and behind from one frame to the next.
+- **v3 attempt:** `scripts/stem_layer_v3.py` (log in `v3log.txt`, previews `previews/*v3*`). Brie has not seen or approved it. Check it against real flower-picking footage in `references/pick-motion/` before you show her anything.
+
+### Rendering rev20 once the stem is approved
+1. Take the rev19 full render frames. Apply the hand-hollows fix over 11.3–17.2s and the approved stem fix over about 12.2–13.6s.
+2. Re-encode at 1280×720, 30 fps, about 21.03s, using the UNCHANGED rev19 audio (which is the same as rev18).
+3. Write `outputs/rev20/english_pear_freesia_rev20_full.mp4` and a 960×540 `_preview.mp4`.
+4. Brie wants a preview before any final render. Send her stills or zooms first.
