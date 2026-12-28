@@ -280,3 +280,17 @@ and `english_pear_freesia_rev20_preview.mp4` (960x540), plus `stem_fix_378_zoom.
   (which is rev19 frame 381) and applied to the hand from 11.3s until the end card covers the hand (~20s), so there is no
   colour jump at 17.2s.
 - Scripts: `rev20-wip/scripts/rev20_final/` (see its README).
+
+## rev20 final (28 Dec 2026): new pick motion, approved by Brie
+
+Brie approved the v8 pick frames ("Ok looks good now", 28 Dec 08:36 UTC) and chose the same sound (rev19 audio unchanged).
+`outputs/rev20/english_pear_freesia_rev20_full.mp4` (1280x720, 30 fps, 631 frames, 21.03s, rev19 audio copied, decoded audio MD5
+identical) and `_preview.mp4` (960x540) replace the earlier rev20 render.
+
+- **Pick (11.2-15.4s):** rebuilt from Brie's own reference video (a hand taking a cap off a marker). The original open-hand painting
+  comes in from the side and slides flat behind the stem at flower height; the original half-closed painting closes on the flower;
+  rev19's pinch painting does the pull. No finger is warped or blended. The picked stalk is in front of the fingers while the hand is
+  open, then hidden behind the thumb and hand once it closes; the rest of the plant stays behind the hand and in the ground.
+- **Sheets:** `pick_frames_v8_1-25.jpg` (frame 1 = 11.0s, +0.2s each) and `pick_closeup_v8_frames_11-13.jpg`.
+- **Still there from rev19:** single-frame pose changes at 13.07s, 13.43s and 14.30s (the holding pose).
+- Scripts: `rev20-wip/scripts/pick_hand_v8/` (see its README) and `rev20-wip/scripts/rev20_check/` (stems, hollows for the other frames).
