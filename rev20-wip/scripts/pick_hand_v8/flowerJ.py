@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from postsnap import *
 A=cv2.imread('/root/r21/all/0428.png').astype(np.float32); B=cv2.imread('/root/r21/all/0429.png').astype(np.float32)
 fa=flower_hold(A,handmask(A)); fb=flower_hold(B,handmask(B))

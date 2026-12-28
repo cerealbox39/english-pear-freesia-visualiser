@@ -1,6 +1,6 @@
 # Pick hand frames (approved v8, 28 Dec 2026)
 
-Frames 336-461 (11.2-15.4s) of the final rev20. Scratch dir in the scripts is `/root/r21`.
+Frames 336-461 (11.2-15.4s) of the final rev20. Scratch dir for frames is `/root/r21`; shared inputs come from `../rev20_check` (override with `PF_DATA`, see `paths.py`).
 
 Inputs: rev19 full render frames (`f19/`), the rev20 check render frames (`all/`, made by `../rev20_check/final4.py` etc.),
 painted sprites `src/assets/hand-pick-open-arm.png` and `hand-pick-half-arm.png`.

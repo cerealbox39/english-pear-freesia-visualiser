@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from anim2 import *
 import rig2
 neck390=np.array([705,262.0])

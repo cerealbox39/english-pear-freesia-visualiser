@@ -1,6 +1,7 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import numpy as np, cv2, json
 from common import warp_rgba, frame20
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
 N=17
 def fit(P,D,lam=8.0):
     acc=np.zeros((N,N,N,3)); ws=np.zeros((N,N,N))
@@ -27,7 +28,7 @@ if __name__=='__main__':
     G=json.load(open('/root/r21/geom.json')); A=np.array(G['AH']['390'])
     SP=cv2.imread('/root/r21/hand-pick-open-arm.png',cv2.IMREAD_UNCHANGED).astype(np.float32)
     Ws=[]; Ds=[]
-    pm=np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/plantmask.npy')|np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/plantmask2.npy')
+    pm=np.load(DATA+'/plantmask.npy')|np.load(DATA+'/plantmask2.npy')
     pm=cv2.dilate(pm.astype(np.uint8),np.ones((9,9),np.uint8))>0
     for n in [386,390,394,398]:
         Aw=np.array(G['AH'][str(n)])

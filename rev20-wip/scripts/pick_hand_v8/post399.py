@@ -1,10 +1,11 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from leftover import handmask, dil, ero
 from track_hand import silh
 from postsnap import flower_hold
 import numpy as np, cv2
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
 N=17
-LUT=np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/lut_s5.npy')*1.4
+LUT=np.load(DATA+'/lut_s5.npy')*1.4
 def apply_lut(P, lut):
     X=np.clip(P/16.0,0,N-1-1e-6); i0=np.floor(X).astype(int); i0=np.minimum(i0,N-2); f=X-i0
     out=np.zeros_like(P)

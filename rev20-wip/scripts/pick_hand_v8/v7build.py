@@ -1,6 +1,5 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from v7 import *
-from morph2 import flow
 import shutil, os
 xx_,yy_=np.meshgrid(np.arange(1280,dtype=np.float32),np.arange(720,dtype=np.float32))
 def ctween(A,B,F,a):

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from leftover import *
 B=cv2.imread('/root/r21/bg/0390.png')
 pmd=dil(PM,4)

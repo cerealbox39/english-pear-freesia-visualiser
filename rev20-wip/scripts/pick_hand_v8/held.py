@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from postsnap import *   # G (ground), LA, LC, head, near_hand, flower_hold, handmask, C600, REG
 from track_hand import silh
 HT=json.load(open('/root/r21/handtrack.json'))

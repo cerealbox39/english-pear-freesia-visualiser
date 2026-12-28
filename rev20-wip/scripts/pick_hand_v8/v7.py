@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from anim2 import *          # pose_at (path M), PICK, render helpers, CAM
 import rig2
 from common import warp_rgba, over

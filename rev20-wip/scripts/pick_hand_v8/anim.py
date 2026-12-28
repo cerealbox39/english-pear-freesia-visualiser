@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from render import *
 KEYS=[ # frame, pose
  (340,{'F1':[-6,-4,-2],'F2':[-4,-3,-2],'F3':[0,-12,-14],'F4':[2,-8,-10],'T':[6,2],'g':[-10,0,0,1.0]}),

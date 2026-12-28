@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from morph2 import flow, ss, xx, yy
 import cv2 as _c
 def tween(A,B,F,a):

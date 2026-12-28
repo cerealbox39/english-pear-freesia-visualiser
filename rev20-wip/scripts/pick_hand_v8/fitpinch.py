@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from anim import *
 from scipy.optimize import minimize
 n=398; bg=cv2.imread(f'/root/r21/bg/{n:04d}.png').astype(np.float32)

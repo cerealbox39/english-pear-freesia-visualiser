@@ -1,7 +1,8 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import numpy as np, cv2, json
 from PIL import Image, ImageDraw
-SV='/mnt/project-files/pear-freesia-video/rev20/scripts_v2'
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
+SV=DATA
 PM=(np.load(f'{SV}/plantmask.npy')|np.load(f'{SV}/plantmask2.npy'))
 POL={int(k):v for k,v in json.load(open(f'{SV}/thumb_polys.json')).items()}
 poly399=[(735,244),(752,242),(770,250),(780,270),(780,300),(770,320),(760,340),(745,370),(735,400),(728,430),(722,460),(715,500),(710,560),(560,560),(560,432),(600,430),(620,420),(640,410),(655,395),(665,380),(675,360),(683,340),(690,320),(697,300),(705,285),(712,268),(720,256)]

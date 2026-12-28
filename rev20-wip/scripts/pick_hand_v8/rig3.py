@@ -1,5 +1,5 @@
 # full-length fingers painted from the sprite's middle finger (one crisp donor strip), plus a clean palm cut at the knuckles
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import numpy as np, cv2
 import rig2
 from rig2 import SP, SPm, REG, CH, project, arcs, rot, sample

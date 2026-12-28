@@ -1,13 +1,14 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from render import *
 # picked part: flower head + its short neck; the rest of the plant stays behind the whole hand
 from leftover import head as HEAD
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
 pts=np.array([(708,240),(701,272),(694,292)],np.int32)
 neck=np.zeros((720,1280),np.uint8); cv2.polylines(neck,[pts],False,1,thickness=20)
 PICK=((HEAD|(neck>0))&PM.astype(bool)).astype(np.float32)
 PICK=np.maximum(PICK,(HEAD).astype(np.float32)*PM)
 # the whole picked stalk (neck down to the ground) is the stem the fingers slide behind
-_cl=np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/centerline.npy')
+_cl=np.load(DATA+'/centerline.npy')
 _stalk=np.zeros((720,1280),np.uint8)
 cv2.polylines(_stalk,[np.stack([_cl[:,1],_cl[:,0]],1).astype(np.int32)],False,1,thickness=11)
 PICK=np.maximum(PICK,((_stalk>0)&PM.astype(bool)).astype(np.float32))

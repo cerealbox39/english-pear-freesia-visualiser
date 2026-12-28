@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from anim2 import *
 def P3(n,ang):
     P=pose_at(n); P.update(ang); P['rig3']=True; return P

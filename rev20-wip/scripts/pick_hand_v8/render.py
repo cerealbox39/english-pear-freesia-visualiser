@@ -1,12 +1,13 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import numpy as np, cv2, json
 import rig2
 import rig3
 from lut import apply as lut_apply
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
 G=json.load(open('/root/r21/geom.json'))
 AH={int(k):np.array(v) for k,v in G['AH'].items()}; CAM={int(k):np.array(v) for k,v in G['CAM'].items()}
 LUT=np.load('/root/r21/lut_hand.npy')
-PM=(np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/plantmask.npy')|np.load('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/plantmask2.npy')).astype(np.float32)
+PM=(np.load(DATA+'/plantmask.npy')|np.load(DATA+'/plantmask2.npy')).astype(np.float32)
 def h3(A): return np.vstack([A,[0,0,1]])
 def G_extra(tilt_deg, dx=0, dy=0, sc=1.0, pivot=(1250,600)):
     a=np.radians(tilt_deg); c,s=np.cos(a)*sc,np.sin(a)*sc; px,py=pivot

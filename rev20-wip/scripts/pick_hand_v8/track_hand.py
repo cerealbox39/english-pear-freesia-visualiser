@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from leftover import *
 def silh(I):
     hm=handmask(I); hm=dil(ero(hm,2),2); return ero(dil(hm,3),3)

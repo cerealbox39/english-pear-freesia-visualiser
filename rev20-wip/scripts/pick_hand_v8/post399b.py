@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from post399 import comp as comp0
 from leftover import near_hand, handmask, dil, ero, POL
 from postsnap import flower_hold

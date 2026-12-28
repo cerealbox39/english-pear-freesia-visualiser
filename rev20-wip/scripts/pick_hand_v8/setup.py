@@ -1,6 +1,7 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from common import *
 import json
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from paths import DATA
 At={int(k):np.array(v) for k,v in json.load(open('/root/r21/Atrack.json')).items()}
 # extrapolate hand placement before 353: linear part fixed (mean of 353-362), translation linear fit
 lin=np.mean([At[n][:,:2] for n in range(353,363)],0)
@@ -11,7 +12,7 @@ for n in range(330,399):
     if n>=353: AH[n]=At[n]
     else: AH[n]=np.hstack([lin,[[np.polyval(cx,n)],[np.polyval(cy,n)]]])
 # camera: frame390 coords -> frame n
-P={int(k):v for k,v in json.load(open('/mnt/project-files/pear-freesia-video/rev20/scripts_v2/params.json')).items()}
+P={int(k):v for k,v in json.load(open(DATA+'/params.json')).items()}
 c=np.array([700.,250.])
 def cam_from_P(n):
     s,tx,ty=P[n][1:]; s0,tx0,ty0=P[390][1:]

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/r21/py')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from ecc import *
 import json
 A0=np.load('/root/r21/A390f.npy'); res={390:A0.tolist()}
